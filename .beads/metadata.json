@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "web_arcade",
+  "project_id": "3c2d540d-8271-495a-a007-1bd3da03d5a8"
+}
