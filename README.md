@@ -24,6 +24,15 @@ A procedurally-generated 3D dungeon maze. First-person horror — something else
 - Procedural audio: heartbeat that quickens with proximity, sub-bass growl, jumpscare screech
 - Built with Three.js · ~58 KB total
 
+### [Familiar](games/familiar/index.html)
+
+An endless liminal house of carpeted staircases, quiet furnished rooms, and abandoned colorful play areas. Two connected floors unfold as you walk, with four play-structure designs and 30 furniture and clutter variants. No enemies or objectives.
+
+- WASD + mouse · Shift to walk faster · F flashlight · Escape to pause
+- High-resolution materials, warm lighting, contact shadows, and procedural ambient audio
+- Fully offline: textures, models, and Three.js are embedded in the single HTML file (~28 MB)
+- Requires WebGL 2 and hardware acceleration · [Controls and game notes](games/familiar/README.md)
+
 ## Run locally
 
 Any static file server works. Examples:
