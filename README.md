@@ -57,7 +57,7 @@ A walkable modern house built on a circle at latitude 34° S: nine furnished roo
 - Walk, Overview and Plan views · mini-map tap-to-go · real sun path with summer, equinox and winter presets
 - Furnished in detail: made-up beds, piped upholstery, real cabinetry, kitchen and bath fixtures
 - Soft contact-hardening shadows, indoor bounce light, floor reflections, photographic finish; night lighting, procedural ambient sound, auto/high/battery quality
-- Single HTML file (~4.4 MB) with three.js and the trees embedded; Poly Haven CC0 textures and furniture are hotlinked, so it needs an internet connection (~64 MB first load) · [Controls and notes](games/circle-house/README.md)
+- Single HTML file (~6.3 MB) with three.js and the trees embedded; Poly Haven CC0 textures and furniture are hotlinked, so it needs an internet connection (~64 MB first load) · [Controls and notes](games/circle-house/README.md)
 
 ## Run locally
 

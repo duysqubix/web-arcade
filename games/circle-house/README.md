@@ -2,7 +2,7 @@
 
 A walkable modern house built on a circle, at latitude 34° S. Nine furnished rooms ring an open-to-sky courtyard garden, with a glazed gallery between them. Walk in from the street, wander the rooms and the garden, and move the sun from sunrise to night. Switch to the plan to see how it all fits together. There are no objectives.
 
-Open [index.html](index.html) directly in a modern browser, or enter from the [Web Arcade collection](../../index.html). It needs WebGL 2 and an internet connection: the textures and furniture are hotlinked from [Poly Haven](https://polyhaven.com)'s CDN (about 64 MB on first load; desktops then stream sharper 2K maps for the main surfaces). The HTML file itself is about 4.4 MB, with three.js and the trees embedded.
+Open [index.html](index.html) directly in a modern browser, or enter from the [Web Arcade collection](../../index.html). It needs WebGL 2 and an internet connection: the textures and furniture are hotlinked from [Poly Haven](https://polyhaven.com)'s CDN (about 64 MB on first load; desktops then stream sharper 2K maps for the main surfaces). The HTML file itself is about 6.3 MB, with three.js and the trees embedded.
 
 ## Controls
 
