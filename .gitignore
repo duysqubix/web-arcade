@@ -12,3 +12,17 @@ node_modules/
 *.db
 .beads-credential-key
 .beads/proxieddb/
+
+# Blender asset build output (GLB is embedded into games/maze/index.html)
+games/maze/tools/out/
+
+# Optional Stillwater Blender authoring exports
+games/stillwater/tools/out/
+
+# Agent/tool session state (never commit)
+.omc/
+.omo/
+.playwright-mcp/
+snap_tune*.js
+__pycache__/
+*.pyc
