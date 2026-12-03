@@ -10,7 +10,7 @@ Follow the root Web Arcade conventions. `index.html` here is a **generated, self
 
 ## Assets
 
-- **Hotlinked:** Poly Haven textures (1k JPG maps; desktops stream 2k for the hero surfaces after the first frame) and nine Poly Haven glTF models, all from `dl.polyhaven.org`, which sends `access-control-allow-origin: *`. The URLs and sizes are resolved from the Poly Haven API at release time (`scripts/cdn-manifest.mjs`) and baked into the file. A glTF's relative `.bin`/texture paths are remapped to their real CDN paths by a URL map.
+- **Hotlinked:** Poly Haven textures (1k JPG maps; desktops stream 2k for the hero surfaces after the first frame) and nineteen Poly Haven glTF models, all from `dl.polyhaven.org`, which sends `access-control-allow-origin: *`. The URLs and sizes are resolved from the Poly Haven API at release time (`scripts/cdn-manifest.mjs`) and baked into the file. A glTF's relative `.bin`/texture paths are remapped to their real CDN paths by a URL map.
 - **Embedded:** the trees (three EZ-Tree bakes in one quantized GLB with 512 px WebP textures), the ambientCG lawn and hedge WebPs, and the procedural terrazzo and artwork (canvas).
 - If the CDN is unreachable the loader says so. There is no offline fallback.
 
