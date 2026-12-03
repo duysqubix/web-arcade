@@ -49,6 +49,15 @@ An endless, deserted bathhouse: tiled vaults, green reflecting pools, changing r
 - Cinematic, Balanced and Light settings; mouse, keyboard and touch controls
 - Fully offline, single HTML file (~7.5 MB) · [Controls and game notes](games/stillwater/README.md)
 
+### [Circle House](games/circle-house/index.html)
+
+A walkable modern house built on a circle at latitude 34° S: nine furnished rooms ring an open-to-sky courtyard garden. Walk in from the street, move the sun from sunrise to night, then switch to the plan to see how it all fits together.
+
+- WASD + mouse · Shift to run · touch joystick, drag-to-look and tap-to-walk on phones
+- Walk, Overview and Plan views · mini-map tap-to-go · real sun path with summer, equinox and winter presets
+- Night lighting, procedural ambient sound, auto/high/battery quality
+- Single HTML file (~4.4 MB) with three.js and the trees embedded; Poly Haven CC0 textures and furniture are hotlinked, so it needs an internet connection (~45 MB first load) · [Controls and notes](games/circle-house/README.md)
+
 ## Run locally
 
 Any static file server works. Examples:
