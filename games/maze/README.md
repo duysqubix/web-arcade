@@ -1,8 +1,14 @@
 # The Maze
 
-A procedurally-generated 3D dungeon maze with a stalking monster. Single HTML file, ~58 KB.
+A procedurally generated 3D horror maze. Something lives in it with you. It has no map of you, only its eyes and ears. One HTML file.
 
 **Play**: open `index.html` in any modern browser, or visit [duysqubix.github.io/web-arcade/games/maze/](https://duysqubix.github.io/web-arcade/games/maze/)
+
+## Goal
+
+Find the **5 relics** hidden deep in the maze, usually in dead ends. The gate in the far corner stays sealed until you have all of them. Then get through it.
+
+Each relic you take makes the thing angrier. It gets faster, hears further, and starts turning up behind you. From the second relic on, it screams when you take one, and it comes to look.
 
 ## Controls
 
@@ -10,47 +16,53 @@ A procedurally-generated 3D dungeon maze with a stalking monster. Single HTML fi
 |---|---|
 | W A S D / Arrows | Move |
 | Mouse | Look |
-| Shift | Sprint (loud — wakes the monster) |
-| N | Generate a fresh maze (mid-game) |
+| Shift | Sprint (loud) |
+| C | Crouch on/off: slower and nearly silent |
+| F | Flashlight on/off |
+| E | Take a relic (or just walk into it) |
+| N | Generate a fresh maze |
 | Esc | Pause / release mouse |
+
+## Surviving
+
+- **It hears you.** Footsteps carry along the corridors, not through walls. Walking is heard nearby, sprinting from far away, crouching almost not at all.
+- **It sees you.** It needs line of sight and has to be roughly facing you. Your flashlight carries further when the beam is on it. With the light off you are much harder to spot.
+- **Look at it.** While you watch it, it freezes. Keep watching and it starts to creep toward you anyway.
+- **Hide.** Crouch in a dark dead end with your flashlight off. After a couple of seconds it can walk right past you.
+- **Mind the battery.** The flashlight drains while on, recharges slowly while off, and flickers when it's low.
+- The bottom-right label tells you what it's doing: roaming, investigating a noise, searching for you, following you, or hunting you.
 
 ## How it works
 
 | System | Implementation |
 |---|---|
-| Maze generation | Iterative recursive-backtracker, 16×16 grid, perfect maze (every cell reachable) |
-| Rendering | Three.js loaded from CDN, ES module import, WebGL renderer |
-| Textures | All procedural — drawn at boot onto Canvas2D contexts and wrapped as `CanvasTexture` |
-| Wall collision | AABB checks against an array of wall rectangles with player radius padding |
-| Monster AI | State machine: `wander` (random walk) → `hunt` (BFS pathfinding to player cell), re-pathed every 0.45s |
-| Monster aggro | Sees player within 6 cells, hears player sprinting within 8 cells |
-| Monster anatomy | Capsule-based skeleton with parented limb groups for walk animation. Skull is a sphere with manually-displaced vertices (sunken cheeks, brow ridge, pointed chin). 60 individual hair strand cylinders. 18 cloth strip planes. |
-| Walk animation | Out-of-phase hip + shoulder rotations driven by `performance.now()` phase, amplitude scaling with `hunt` state |
-| Audio | Web Audio API, fully procedural. Ambient brown-noise rumble through low-pass filter. Sub-bass growl with LFO frequency modulation, volume ramped by proximity. Heartbeat = sine kick. Footsteps = filtered noise burst. Death screech = stacked saw oscillators sweeping down. |
-| Stamina | 4-second budget, drains while sprinting, refills slowly. Empty → exhausted lockout until 40% recovery. |
-| Threat indicator | Distance-bucketed labels (`SILENT` → `WHISPERS` → `BREATHING` → `CLOSE` → `BEHIND YOU` → `RUN.`) and radial red vignette |
-| Death | Distance < 0.85 → jumpscare overlay (procedural Canvas2D face: sunken sockets, glowing pupils, jagged teeth, blood streaks) with CSS shake animation + 1.6s multi-octave screech |
-| Effects | Persistent SVG film grain overlay with `mix-blend-mode: overlay` + CRT scanlines |
+| Maze | Iterative recursive backtracker, 16×16 perfect maze, BFS for paths and noise propagation |
+| Rendering | Three.js r160 from unpkg. ACES tone mapping, exponential fog, soft shadows from the flashlight only |
+| Textures | All procedural Canvas2D: brick, flagstone and concrete albedo, height maps converted to normal maps, roughness maps with wet grime streaks and puddles |
+| Geometry | Walls, posts, trim and ceiling beams merged into a few meshes. AABB collision |
+| Models | An embedded custom GLB (monster with Idle/Walk/Run/Stare/Lunge animations, sconces, gate, relics, clutter). Procedural fallbacks for everything if it's absent |
+| Lighting | Flickering wall sconces (4 real lights follow you to the nearest ones), your flashlight, a red/white beacon at the exit |
+| Monster AI | Perception-driven states: roam → investigate → search → stalk → hunt, plus the stare freeze |
+| Audio | Web Audio, fully procedural: footsteps (walk/sprint/crouch), heartbeat, relic chime, distant shriek, gate grind, random ambient events, death scream |
 
 ## Configuration
 
-All gameplay constants live near the top of the `<script type="module">` block:
+Gameplay constants live at the top of the `<script type="module">` block (`CONFIG`). The `AGGRO` table holds each value at 0 relics and at all relics:
 
 ```js
-const MAZE_W = 16;             // maze width in cells
-const MAZE_H = 16;             // maze height in cells
-const MONSTER_SPEED_IDLE = 1.4;
-const MONSTER_SPEED_HUNT = 2.6;
-const MONSTER_HEAR_RADIUS = 8; // cells
-const MONSTER_SIGHT_RADIUS = 6;
-const MONSTER_CATCH_DIST = 0.85;
-const STAMINA_MAX = 4.0;       // seconds of sprint
+const RELIC_COUNT = 5;
+const AGGRO = {
+  speedHunt:  [1.55, 2.75],  // cells/s (your sprint is 1.875)
+  hearMult:   [0.7, 1.6],
+  sightCells: [4.5, 7.5],
+  // …
+};
 ```
 
-Crank `MAZE_W` and `MAZE_H` for a bigger labyrinth. The recursive backtracker is iterative so it won't blow the stack.
+Add `?debug=1` to the URL to skip the menu with god mode and a live AI debug panel.
 
 ## Dependencies
 
-- [Three.js r160](https://unpkg.com/three@0.160.0/build/three.module.js) — loaded from unpkg CDN
+- [Three.js r160](https://unpkg.com/three@0.160.0/build/three.module.js), loaded from the unpkg CDN
 
-That's it. No npm, no bundler, no build.
+No npm, no bundler, no build.

@@ -24,6 +24,13 @@ A procedurally-generated 3D dungeon maze. First-person horror — something else
 - Procedural audio: heartbeat that quickens with proximity, sub-bass growl, jumpscare screech
 - Built with Three.js · ~58 KB total
 
+### [Meadowvale](games/countryside/)
+
+A peaceful medieval countryside walk — rolling hills, a timber-frame cottage, village edges, and a pond under golden-hour light. No objectives; just wander.
+
+- First-person walking sim
+- Built with Three.js
+
 ### [Familiar](games/familiar/index.html)
 
 An endless liminal house of carpeted staircases, quiet furnished rooms, and abandoned colorful play areas. Two connected floors unfold as you walk, with four play-structure designs and 30 furniture and clutter variants. No enemies or objectives.
@@ -32,6 +39,15 @@ An endless liminal house of carpeted staircases, quiet furnished rooms, and aban
 - High-resolution materials, warm lighting, contact shadows, and procedural ambient audio
 - Fully offline: textures, models, and Three.js are embedded in the single HTML file (~28 MB)
 - Requires WebGL 2 and hardware acceleration · [Controls and game notes](games/familiar/README.md)
+
+### [Stillwater](games/stillwater/index.html)
+
+An endless, deserted bathhouse: tiled vaults, green reflecting pools, changing rooms and colonnades. Six room families, three furnishing variations, and stepped shallow water continue as you explore. No enemies or objectives.
+
+- WASD + mouse · Shift to move faster · F torch · Escape to pause
+- 2K PBR surfaces, animated planar water reflections, contact shadows and reverberant ambient sound
+- Cinematic, Balanced and Light settings; mouse, keyboard and touch controls
+- Fully offline, single HTML file (~7.5 MB) · [Controls and game notes](games/stillwater/README.md)
 
 ## Run locally
 

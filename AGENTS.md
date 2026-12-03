@@ -27,13 +27,13 @@ Collection of single-file HTML browser games. Each game is one self-contained HT
 ## CONVENTIONS
 - **One HTML file per game.** No `.css`/`.js` split. No build step. Inline `<style>` and `<script type="module">`.
 - **External libs only via CDN.** Use `<script type="importmap">` for ES module mapping (see `games/maze/index.html` head).
-- **Procedural assets only.** Textures via Canvas2D → `THREE.CanvasTexture`. Audio via Web Audio API oscillators/buffers. No external image/audio files.
+- **Assets: procedural or CORS-open CDN.** Textures via Canvas2D → `THREE.CanvasTexture`, or hotlinked CC0 PBR maps from CORS-open CDNs (jsdelivr, raw.githubusercontent, Poly Haven) — verify `access-control-allow-origin: *` before relying on a URL. Audio via Web Audio API oscillators/buffers. No asset files committed to the repo.
 - **Tailscale-hosted local dev**: server runs on `pop-os` over Tailscale at `:8765`. Real public URL = `pop-os.moray-gila.ts.net:8765`.
 - **Commit footer**: standard `git commit`, no co-author lines required.
 
 ## ANTI-PATTERNS
 - ❌ `package.json` / `node_modules` / npm install steps. Repo must stay zero-install.
-- ❌ External `.glb`/`.png`/`.mp3` asset files. Embed or generate.
+- ❌ External `.glb`/`.png`/`.mp3` asset files **committed to the repo**. Embed, generate, or hotlink from a CORS-open CDN.
 - ❌ Build steps (webpack, vite, esbuild). What's in source must run unchanged.
 - ❌ Loading CORS-restricted CDNs. Use `unpkg`, `jsdelivr`, `raw.githubusercontent` — all send `access-control-allow-origin: *`.
 
